@@ -11,7 +11,7 @@ function initializeApp() {
     // Render initial data
     updateMonthDisplay();
     renderPayments();
-    updateTotal();
+    updateBalances();
     updateLastSync();
     
     // Set up event listeners
@@ -24,6 +24,10 @@ function initializeApp() {
 function setupEventListeners() {
     // Add button
     document.getElementById('btn-add').addEventListener('click', () => openModal());
+    
+    // Export/Import buttons
+    document.getElementById('btn-export').addEventListener('click', handleExportData);
+    document.getElementById('btn-import').addEventListener('click', handleImportData);
     
     // Modal controls
     document.getElementById('close-modal').addEventListener('click', closeModal);
@@ -43,6 +47,24 @@ function setupEventListeners() {
     // Month navigation
     document.getElementById('prev-month').addEventListener('click', handlePreviousMonth);
     document.getElementById('next-month').addEventListener('click', handleNextMonth);
+    
+    // Template management
+    document.getElementById('btn-manage-templates').addEventListener('click', handleManageTemplates);
+    document.getElementById('template-form').addEventListener('submit', handleTemplateFormSubmit);
+    
+    // Range selector
+    document.getElementById('btn-apply-range').addEventListener('click', handleApplyRange);
+    document.getElementById('btn-clear-range').addEventListener('click', handleClearRange);
+    
+    // Show range selector on all-time balance click
+    document.getElementById('alltime-balance').addEventListener('click', () => {
+        const selector = document.getElementById('range-selector');
+        if (selector.style.display === 'none' || !selector.style.display) {
+            showRangeSelector();
+        } else {
+            hideRangeSelector();
+        }
+    });
 }
 
 function startSyncTimer() {

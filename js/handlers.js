@@ -18,7 +18,7 @@ function handleFormSubmit(e) {
     }
     
     renderPayments();
-    updateTotal();
+    updateBalances();
     closeModal();
 }
 
@@ -30,26 +30,35 @@ function handleEditPayment(id) {
     }
 }
 
+// Make function globally accessible
+window.handleEditPayment = handleEditPayment;
+
 // Handle delete payment
 function handleDeletePayment(id) {
     showConfirm('Are you sure you want to delete this entry?', 'Delete Entry').then((confirmed) => {
         if (confirmed) {
             deletePayment(id);
             renderPayments();
-            updateTotal();
+            updateBalances();
         }
     });
 }
+
+// Make function globally accessible
+window.handleDeletePayment = handleDeletePayment;
 
 // Handle toggle status
 function handleToggleStatus(id) {
     const payment = togglePaymentStatus(id);
     if (payment) {
         renderPayments();
-        updateTotal();
+        updateBalances();
         animateRow(id);
     }
 }
+
+// Make function globally accessible
+window.handleToggleStatus = handleToggleStatus;
 
 // Handle filter change
 function handleFilterChange(filter) {
@@ -116,7 +125,7 @@ async function handleImportData() {
                     // Update UI to reflect imported data
                     updateMonthDisplay();
                     renderPayments();
-                    updateTotal();
+                    updateBalances();
                     await showAlert(`Data imported successfully! Loaded ${importedData.length} entries.`, 'Import Complete');
                 } else {
                     await showAlert('Invalid data format. Please ensure the file contains a valid array of payments.', 'Import Failed');
@@ -143,7 +152,7 @@ function handlePreviousMonth() {
     previousMonth();
     updateMonthDisplay();
     renderPayments();
-    updateTotal();
+    updateBalances();
 }
 
 // Handle next month
@@ -151,5 +160,74 @@ function handleNextMonth() {
     nextMonth();
     updateMonthDisplay();
     renderPayments();
-    updateTotal();
+    updateBalances();
+}
+
+// Handle template form submission
+function handleTemplateFormSubmit(e) {
+    e.preventDefault();
+    
+    const week = parseInt(document.getElementById('template-week').value);
+    const amount = parseFloat(document.getElementById('template-amount').value);
+    const description = document.getElementById('template-description').value;
+    
+    addTemplate(week, amount, description);
+    renderTemplates();
+    renderPayments();
+    updateBalances();
+    
+    // Reset form
+    document.getElementById('template-form').reset();
+    
+    showAlert('Template added successfully! Default entries will be generated for current and future months.', 'Success');
+}
+
+// Handle delete template
+function handleDeleteTemplate(templateId) {
+    showConfirm('Delete this template? This will remove default entries from current and future months.', 'Delete Template').then((confirmed) => {
+        if (confirmed) {
+            deleteTemplate(templateId);
+            renderTemplates();
+            renderPayments();
+            updateBalances();
+            showAlert('Template deleted successfully.', 'Deleted');
+        }
+    });
+}
+
+// Make globally accessible
+window.handleDeleteTemplate = handleDeleteTemplate;
+
+// Handle apply range
+function handleApplyRange() {
+    const from = parseInt(document.getElementById('range-from').value);
+    const to = parseInt(document.getElementById('range-to').value);
+    
+    if (!from || !to) {
+        showAlert('Please select both from and to months.', 'Invalid Range');
+        return;
+    }
+    
+    if (from > to) {
+        showAlert('From month must be before or equal to To month.', 'Invalid Range');
+        return;
+    }
+    
+    setRange(from, to);
+    updateBalances();
+    showAlert(`Range set: ${getFullMonthName(from)} to ${getFullMonthName(to)}`, 'Range Applied');
+}
+
+// Handle clear range
+function handleClearRange() {
+    clearRange();
+    updateBalances();
+    document.getElementById('range-from').value = '';
+    document.getElementById('range-to').value = '';
+    showAlert('Range cleared.', 'Range Cleared');
+}
+
+// Handle manage templates button
+function handleManageTemplates() {
+    openTemplateModal();
 }

@@ -4,7 +4,7 @@ function renderPayments() {
     const filteredPayments = getFilteredPayments();
     
     grid.innerHTML = filteredPayments.map((payment, index) => `
-        <div class="payment-row row-${index + 1}" data-id="${payment.id}">
+        <div class="payment-row row-${index + 1} ${payment.isDefault ? 'is-default' : ''}" data-id="${payment.id}">
             <div class="week-num">M${payment.month}W${payment.week}</div>
             <div class="client-info">${payment.client}</div>
             <div class="amount">$${payment.amount.toFixed(2)}</div>
@@ -31,10 +31,25 @@ function renderPayments() {
     `).join('');
 }
 
-// Update total display
-function updateTotal() {
-    const total = calculateTotal();
-    document.getElementById('total-amount').textContent = `$${total.toFixed(2)}`;
+// Update all balance displays
+function updateBalances() {
+    // Current month balance
+    const currentTotal = calculateTotal();
+    document.getElementById('current-balance').textContent = `$${currentTotal.toFixed(2)}`;
+    
+    // All-time balance
+    const alltimeTotal = calculateAllTimeTotal();
+    document.getElementById('alltime-balance').textContent = `$${alltimeTotal.toFixed(2)}`;
+    
+    // Range balance (if range is set)
+    const range = getRange();
+    if (range.from && range.to) {
+        const rangeTotal = calculateRangeTotal(range.from, range.to);
+        document.getElementById('range-balance').textContent = `$${rangeTotal.toFixed(2)}`;
+        document.getElementById('range-balance-card').style.display = 'block';
+    } else {
+        document.getElementById('range-balance-card').style.display = 'none';
+    }
 }
 
 // Update month display
@@ -94,7 +109,73 @@ function closeModal() {
     const modal = document.getElementById('modal');
     modal.classList.remove('active');
     setEditingId(null);
-    document.getElementById('payment-form').reset();
+}
+
+// Open template modal
+function openTemplateModal() {
+    const modal = document.getElementById('template-modal');
+    renderTemplates();
+    modal.classList.add('active');
+}
+
+// Close template modal
+function closeTemplateModal() {
+    const modal = document.getElementById('template-modal');
+    modal.classList.remove('active');
+}
+
+// Make globally accessible
+window.closeTemplateModal = closeTemplateModal;
+
+// Render templates
+function renderTemplates() {
+    const container = document.getElementById('template-list');
+    const templates = getTemplates();
+    
+    if (templates.length === 0) {
+        container.innerHTML = '<p style="color: var(--text-dim); font-size: 0.85rem;">No templates yet. Add one below.</p>';
+        return;
+    }
+    
+    container.innerHTML = templates.map(template => `
+        <div class="template-item">
+            <div class="template-info">
+                <span class="template-week">Week ${template.week}</span>
+                <span class="template-amount">$${template.amount.toFixed(2)}</span>
+                <span class="template-description">${template.description || ''}</span>
+            </div>
+            <div class="template-actions">
+                <button onclick="handleDeleteTemplate(${template.id})">Delete</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Populate range selectors
+function populateRangeSelectors() {
+    const fromSelect = document.getElementById('range-from');
+    const toSelect = document.getElementById('range-to');
+    
+    const options = Array.from({length: 12}, (_, i) => {
+        const month = i + 1;
+        return `<option value="${month}">${getFullMonthName(month)}</option>`;
+    }).join('');
+    
+    fromSelect.innerHTML = '<option value="">Select Month</option>' + options;
+    toSelect.innerHTML = '<option value="">Select Month</option>' + options;
+}
+
+// Show range selector
+function showRangeSelector() {
+    const selector = document.getElementById('range-selector');
+    selector.style.display = 'flex';
+    populateRangeSelectors();
+}
+
+// Hide range selector
+function hideRangeSelector() {
+    const selector = document.getElementById('range-selector');
+    selector.style.display = 'none';
 }
 
 // Animate row

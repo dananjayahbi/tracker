@@ -20,9 +20,19 @@
                 <h1>Current Cycle</h1>
                 <p style="color: var(--text-dim); font-size: 0.8rem; margin-top: 0.5rem;">Q3 Fiscal Stream</p>
             </div>
-            <div class="total-display">
-                <span class="total-label">Collected Balance</span>
-                <span class="total-amount" id="total-amount">$10,550.00</span>
+            <div class="balance-dashboard">
+                <div class="balance-card">
+                    <span class="balance-label">Current Month</span>
+                    <span class="balance-amount" id="current-balance">$0.00</span>
+                </div>
+                <div class="balance-card">
+                    <span class="balance-label">All-Time Total</span>
+                    <span class="balance-amount" id="alltime-balance">$0.00</span>
+                </div>
+                <div class="balance-card" id="range-balance-card" style="display: none;">
+                    <span class="balance-label">Range Total</span>
+                    <span class="balance-amount" id="range-balance">$0.00</span>
+                </div>
             </div>
         </header>
 
@@ -50,6 +60,21 @@
                 <button class="filter-btn active" data-filter="all">All Entries</button>
                 <button class="filter-btn" data-filter="paid">Settled</button>
                 <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="btn-secondary" id="btn-manage-templates" style="margin-left: auto;">Manage Templates</button>
+            </div>
+
+            <!-- Range Selector (hidden by default) -->
+            <div class="range-selector" id="range-selector" style="display: none;">
+                <label>From:</label>
+                <select id="range-from" class="custom-select">
+                    <option value="">Select Month</option>
+                </select>
+                <label>To:</label>
+                <select id="range-to" class="custom-select">
+                    <option value="">Select Month</option>
+                </select>
+                <button class="btn-sm" id="btn-apply-range">Apply</button>
+                <button class="btn-sm btn-clear" id="btn-clear-range">Clear</button>
             </div>
 
             <!-- Payment Grid -->
@@ -60,8 +85,8 @@
             <footer>
                 <div style="display: flex; gap: 1rem;">
                     <button class="btn-add" id="btn-add">Log Entry</button>
-                    <button class="btn" onclick="exportData()">Export</button>
-                    <button class="btn" onclick="importData()">Import</button>
+                    <button class="btn" id="btn-export">Export</button>
+                    <button class="btn" id="btn-import">Import</button>
                 </div>
                 <div style="font-family: 'JetBrains Mono'; font-size: 0.6rem; color: var(--text-dim);" id="last-sync">
                     LAST SYNC: 14:02 GMT
@@ -155,6 +180,53 @@
             </div>
             <div class="form-actions" style="justify-content: center;">
                 <button type="button" class="btn" id="alert-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Management Modal -->
+    <div id="template-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Manage Default Templates</h2>
+                <button type="button" class="close" onclick="closeTemplateModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-dim); font-size: 0.85rem; margin-bottom: 1.5rem;">
+                    Templates auto-generate pending entries each month. Changes apply to current and future months only.
+                </p>
+                
+                <!-- Template List -->
+                <div id="template-list" class="template-list">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <!-- Add New Template Form -->
+                <div class="template-form">
+                    <h3 style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--accent);">Add New Template</h3>
+                    <form id="template-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="template-week">Week</label>
+                                <select id="template-week" required class="custom-select">
+                                    <option value="1">Week 1</option>
+                                    <option value="2">Week 2</option>
+                                    <option value="3">Week 3</option>
+                                    <option value="4">Week 4</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="template-amount">Amount</label>
+                                <input type="number" id="template-amount" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="template-description">Description</label>
+                            <input type="text" id="template-description" placeholder="e.g., Website maintenance">
+                        </div>
+                        <button type="submit" class="btn">Add Template</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>

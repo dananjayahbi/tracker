@@ -1,32 +1,84 @@
 // Payment data storage
 const STORAGE_KEY = 'payment_ledger_data';
+const TEMPLATES_KEY = 'payment_ledger_templates';
 const DEFAULT_PAYMENTS = [
-    { id: 1, month: 2, week: 3, client: 'Aether Systems', amount: 2400.00, status: 'paid' },
-    { id: 2, month: 2, week: 2, client: 'Nexus Lab', amount: 4150.00, status: 'paid' },
-    { id: 3, month: 2, week: 1, client: 'Kinetix Media', amount: 1800.00, status: 'pending' },
-    { id: 4, month: 1, week: 4, client: 'Oculus Design', amount: 3200.00, status: 'paid' },
-    { id: 5, month: 1, week: 3, client: 'Vertex Studio', amount: 900.00, status: 'pending' }
+    { id: 1, month: 2, week: 3, client: 'Entry', amount: 2400.00, status: 'paid', isDefault: false },
+    { id: 2, month: 2, week: 2, client: 'Entry', amount: 4150.00, status: 'paid', isDefault: false },
+    { id: 3, month: 2, week: 1, client: 'Entry', amount: 1800.00, status: 'pending', isDefault: false },
+    { id: 4, month: 1, week: 4, client: 'Entry', amount: 3200.00, status: 'paid', isDefault: false },
+    { id: 5, month: 1, week: 3, client: 'Entry', amount: 900.00, status: 'pending', isDefault: false }
+];
+
+// Default entry templates (week, amount)
+const DEFAULT_TEMPLATES = [
+    { id: 1, week: 1, amount: 1000.00, description: 'Week 1 Payment' },
+    { id: 2, week: 2, amount: 1000.00, description: 'Week 2 Payment' },
+    { id: 3, week: 3, amount: 1000.00, description: 'Week 3 Payment' },
+    { id: 4, week: 4, amount: 1000.00, description: 'Week 4 Payment' }
 ];
 
 let payments = [];
+let templates = [];
 let currentFilter = 'all';
 let editingId = null;
 let currentMonth = new Date().getMonth() + 1; // 1-12
+let rangeFrom = null;
+let rangeTo = null;
 
 // Initialize data from localStorage or use defaults
 function initializeData() {
     const savedData = loadFromLocalStorage(STORAGE_KEY);
+    const savedTemplates = loadFromLocalStorage(TEMPLATES_KEY);
+    
     if (savedData && Array.isArray(savedData)) {
         payments = savedData;
     } else {
         payments = [...DEFAULT_PAYMENTS];
         saveData();
     }
+    
+    if (savedTemplates && Array.isArray(savedTemplates)) {
+        templates = savedTemplates;
+    } else {
+        templates = [...DEFAULT_TEMPLATES];
+        saveTemplates();
+    }
+    
+    // Generate default entries for current month if they don't exist
+    generateDefaultEntriesForMonth(currentMonth);
 }
 
 // Save data to localStorage
 function saveData() {
     return saveToLocalStorage(STORAGE_KEY, payments);
+}
+
+// Save templates to localStorage
+function saveTemplates() {
+    return saveToLocalStorage(TEMPLATES_KEY, templates);
+}
+
+// Generate default entries for a specific month from templates
+function generateDefaultEntriesForMonth(month) {
+    // Check if month already has default entries
+    const hasDefaults = payments.some(p => p.month === month && p.isDefault);
+    if (hasDefaults) return;
+    
+    // Generate from templates
+    templates.forEach(template => {
+        const newId = payments.length > 0 ? Math.max(...payments.map(p => p.id)) + 1 : 1;
+        payments.push({
+            id: newId,
+            month: month,
+            week: template.week,
+            client: template.description || 'Entry',
+            amount: template.amount,
+            status: 'pending',
+            isDefault: true
+        });
+    });
+    
+    saveData();
 }
 
 // Get all payments
@@ -63,7 +115,8 @@ function addPayment(month, week, amount, status) {
         week,
         client: 'Entry',
         amount,
-        status
+        status,
+        isDefault: false  // User-added entries are not defaults
     };
     payments.unshift(newPayment);
     saveData();
@@ -113,6 +166,101 @@ function calculateTotal() {
         .reduce((sum, p) => sum + p.amount, 0);
 }
 
+// Calculate all-time total
+function calculateAllTimeTotal() {
+    return payments
+        .filter(p => p.status === 'paid')
+        .reduce((sum, p) => sum + p.amount, 0);
+}
+
+// Calculate range total
+function calculateRangeTotal(fromMonth, toMonth) {
+    return payments
+        .filter(p => p.status === 'paid' && p.month >= fromMonth && p.month <= toMonth)
+        .reduce((sum, p) => sum + p.amount, 0);
+}
+
+// Get templates
+function getTemplates() {
+    return templates;
+}
+
+// Add template
+function addTemplate(week, amount, description) {
+    const id = templates.length > 0 ? Math.max(...templates.map(t => t.id || 0)) + 1 : 1;
+    const newTemplate = { id, week, amount, description };
+    templates.push(newTemplate);
+    saveTemplates();
+    
+    // Apply to current month and forward
+    for (let month = currentMonth; month <= 12; month++) {
+        generateDefaultEntriesForMonth(month);
+    }
+    
+    return newTemplate;
+}
+
+// Update template
+function updateTemplate(templateId, week, amount, description) {
+    const index = templates.findIndex(t => t.id === templateId);
+    if (index !== -1) {
+        templates[index] = { id: templateId, week, amount, description };
+        saveTemplates();
+        
+        // Update future months only (not past)
+        for (let month = currentMonth; month <= 12; month++) {
+            // Remove old default entries for this month
+            payments = payments.filter(p => !(p.month === month && p.isDefault));
+            // Regenerate from updated templates
+            templates.forEach(template => {
+                const newId = payments.length > 0 ? Math.max(...payments.map(p => p.id)) + 1 : 1;
+                payments.push({
+                    id: newId,
+                    month: month,
+                    week: template.week,
+                    client: template.description || 'Entry',
+                    amount: template.amount,
+                    status: 'pending',
+                    isDefault: true
+                });
+            });
+        }
+        saveData();
+        return true;
+    }
+    return false;
+}
+
+// Delete template
+function deleteTemplate(templateId) {
+    const index = templates.findIndex(t => t.id === templateId);
+    if (index !== -1) {
+        templates.splice(index, 1);
+        saveTemplates();
+        
+        // Remove from future months only
+        for (let month = currentMonth; month <= 12; month++) {
+            payments = payments.filter(p => !(p.month === month && p.isDefault));
+            // Regenerate remaining templates
+            templates.forEach(template => {
+                const newId = payments.length > 0 ? Math.max(...payments.map(p => p.id)) + 1 : 1;
+                payments.push({
+                    id: newId,
+                    month: month,
+                    week: template.week,
+                    client: template.description || 'Entry',
+                    amount: template.amount,
+                    status: 'pending',
+                    isDefault: true
+                });
+            });
+        }
+        saveData();
+        return true;
+    }
+    return false;
+}
+
 // Set current filter
 function setFilter(filter) {
     currentFilter = filter;
@@ -156,11 +304,33 @@ function hasPaymentsInMonth(month) {
 
 // Get month name
 function getMonthName(month) {
+    return `Month ${month}`;
+}
+
+// Get full month name for range selector
+function getFullMonthName(month) {
     const months = [
         'January', 'February', 'March', 'April', 'May', 'June',
         'July', 'August', 'September', 'October', 'November', 'December'
     ];
     return months[month - 1] || 'Unknown';
+}
+
+// Set range
+function setRange(from, to) {
+    rangeFrom = from;
+    rangeTo = to;
+}
+
+// Get range
+function getRange() {
+    return { from: rangeFrom, to: rangeTo };
+}
+
+// Clear range
+function clearRange() {
+    rangeFrom = null;
+    rangeTo = null;
 }
 
 // Set editing ID

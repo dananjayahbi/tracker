@@ -72,22 +72,34 @@ h1 {
     color: var(--text-dim);
 }
 
-.total-display {
+/* Balance Dashboard */
+.balance-dashboard {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-end;
+}
+
+.balance-card {
     font-family: 'JetBrains Mono', monospace;
     text-align: right;
 }
 
-.total-amount {
-    font-size: 3rem;
+.balance-amount {
+    font-size: 2rem;
     font-weight: 300;
     letter-spacing: -0.05em;
     display: block;
+    color: var(--accent-green);
 }
 
-.total-label {
-    font-size: 0.65rem;
+.balance-label {
+    font-size: 0.6rem;
     text-transform: uppercase;
     color: var(--text-dim);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.3rem;
+}
     letter-spacing: 0.1em;
 }
 
@@ -375,4 +387,169 @@ footer {
     font-weight: 500;
     color: var(--text-main);
     letter-spacing: 0.05em;
+}
+
+/* Range Selector */
+.range-selector {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+}
+
+.range-selector label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+}
+
+.range-selector select {
+    flex: 1;
+    min-width: 120px;
+}
+
+.btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+    background: var(--accent-green);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.btn-sm:hover {
+    opacity: 0.8;
+}
+
+.btn-clear {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+}
+
+.btn-clear:hover {
+    border-color: var(--accent-warn);
+    color: var(--accent-warn);
+}
+
+.btn-secondary {
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+/* Template List */
+.template-list {
+    margin-bottom: 2rem;
+}
+
+.template-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+}
+
+.template-info {
+    flex: 1;
+}
+
+.template-week {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-green);
+    font-weight: 500;
+    margin-right: 1rem;
+}
+
+.template-amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    margin-right: 1rem;
+}
+
+.template-description {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.template-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.template-actions button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.template-actions button:hover {
+    border-color: var(--accent-warn);
+    color: var(--accent-warn);
+}
+
+.template-form {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+}
+
+.template-form .form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.template-form .form-row .form-group {
+    flex: 1;
+}
+
+/* Default Entry Indicator */
+.payment-item.is-default {
+    border-left: 2px solid var(--accent-green);
+    background: rgba(0, 255, 157, 0.02);
+}
+
+.payment-item.is-default::after {
+    content: 'T';
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    font-size: 0.6rem;
+    color: var(--accent-green);
+    opacity: 0.4;
+    font-family: 'JetBrains Mono', monospace;
 }
