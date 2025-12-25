@@ -193,10 +193,27 @@ function addTemplate(week, amount, description) {
     saveTemplates();
     
     // Apply to current month and forward
+    // Remove existing default entries and regenerate all
     for (let month = currentMonth; month <= 12; month++) {
-        generateDefaultEntriesForMonth(month);
+        // Remove old default entries for this month
+        payments = payments.filter(p => !(p.month === month && p.isDefault));
+        
+        // Generate all default entries from all templates
+        templates.forEach(template => {
+            const newId = payments.length > 0 ? Math.max(...payments.map(p => p.id)) + 1 : 1;
+            payments.push({
+                id: newId,
+                month: month,
+                week: template.week,
+                client: template.description || 'Entry',
+                amount: template.amount,
+                status: 'pending',
+                isDefault: true
+            });
+        });
     }
     
+    saveData();
     return newTemplate;
 }
 
@@ -304,16 +321,16 @@ function hasPaymentsInMonth(month) {
 
 // Get month name
 function getMonthName(month) {
-    return `Month ${month}`;
-}
-
-// Get full month name for range selector
-function getFullMonthName(month) {
     const months = [
         'January', 'February', 'March', 'April', 'May', 'June',
         'July', 'August', 'September', 'October', 'November', 'December'
     ];
     return months[month - 1] || 'Unknown';
+}
+
+// Get full month name for range selector (same as getMonthName now)
+function getFullMonthName(month) {
+    return getMonthName(month);
 }
 
 // Set range

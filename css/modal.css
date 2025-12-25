@@ -24,7 +24,35 @@
     padding: 2.5rem;
     width: 90%;
     max-width: 500px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+.modal-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    padding-right: 0.5rem;
+}
+
+/* Custom scrollbar for modal body */
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
 }
 
 .modal-header {
@@ -52,6 +80,30 @@
 
 .close-btn:hover {
     color: var(--text-main);
+}
+
+/* Close button for template modal */
+.close {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+    font-weight: 300;
+}
+
+.close:hover {
+    border-color: var(--accent-warn);
+    color: var(--accent-warn);
+    background: rgba(255, 204, 0, 0.05);
+    transform: rotate(90deg);
 }
 
 .form-group {
@@ -144,4 +196,10 @@ select.form-input option {
     background: var(--bg);
     color: var(--text-main);
     padding: 0.5rem;
+}
+
+/* Higher z-index for alert and confirm dialogs to appear above other modals */
+#alert-dialog,
+#confirm-dialog {
+    z-index: 1100;
 }

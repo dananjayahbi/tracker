@@ -203,12 +203,12 @@
 
                 <!-- Add New Template Form -->
                 <div class="template-form">
-                    <h3 style="font-size: 0.9rem; margin-bottom: 1rem; color: var(--accent);">Add New Template</h3>
+                    <h3>Add New Template</h3>
                     <form id="template-form">
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="template-week">Week</label>
-                                <select id="template-week" required class="custom-select">
+                                <label class="form-label" for="template-week">Week</label>
+                                <select id="template-week" required class="custom-select form-input">
                                     <option value="1">Week 1</option>
                                     <option value="2">Week 2</option>
                                     <option value="3">Week 3</option>
@@ -216,13 +216,13 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="template-amount">Amount</label>
-                                <input type="number" id="template-amount" step="0.01" required>
+                                <label class="form-label" for="template-amount">Amount</label>
+                                <input type="number" id="template-amount" class="form-input" step="0.01" required>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="template-description">Description</label>
-                            <input type="text" id="template-description" placeholder="e.g., Website maintenance">
+                            <label class="form-label" for="template-description">Description</label>
+                            <input type="text" id="template-description" class="form-input" placeholder="e.g., Website maintenance">
                         </div>
                         <button type="submit" class="btn">Add Template</button>
                     </form>

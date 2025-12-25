@@ -521,10 +521,20 @@ footer {
 }
 
 .template-form {
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border);
-    border-radius: 2px;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(0, 255, 157, 0.03), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(0, 255, 157, 0.15);
+    border-radius: 4px;
+    margin-top: 1.5rem;
+}
+
+.template-form h3 {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-green);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
 }
 
 .template-form .form-row {
@@ -537,19 +547,28 @@ footer {
     flex: 1;
 }
 
-/* Default Entry Indicator */
-.payment-item.is-default {
-    border-left: 2px solid var(--accent-green);
-    background: rgba(0, 255, 157, 0.02);
+.template-form button[type="submit"] {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    background: var(--accent-green);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
 }
 
-.payment-item.is-default::after {
-    content: 'T';
-    position: absolute;
-    right: 0.5rem;
-    top: 0.5rem;
-    font-size: 0.6rem;
-    color: var(--accent-green);
-    opacity: 0.4;
-    font-family: 'JetBrains Mono', monospace;
+.template-form button[type="submit"]:hover {
+    background: rgba(0, 255, 157, 0.8);
+    transform: translateY(-1px);
+}
+
+/* Default Entry Indicator */
+.payment-row.is-default {
+    border-left: 3px solid var(--accent-green);
+    background: linear-gradient(90deg, rgba(0, 255, 157, 0.05), transparent);
 }
