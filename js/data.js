@@ -1,5 +1,6 @@
 // Payment data storage
-let payments = [
+const STORAGE_KEY = 'payment_ledger_data';
+const DEFAULT_PAYMENTS = [
     { id: 1, month: 2, week: 3, client: 'Aether Systems', amount: 2400.00, status: 'paid' },
     { id: 2, month: 2, week: 2, client: 'Nexus Lab', amount: 4150.00, status: 'paid' },
     { id: 3, month: 2, week: 1, client: 'Kinetix Media', amount: 1800.00, status: 'pending' },
@@ -7,9 +8,26 @@ let payments = [
     { id: 5, month: 1, week: 3, client: 'Vertex Studio', amount: 900.00, status: 'pending' }
 ];
 
+let payments = [];
 let currentFilter = 'all';
 let editingId = null;
 let currentMonth = new Date().getMonth() + 1; // 1-12
+
+// Initialize data from localStorage or use defaults
+function initializeData() {
+    const savedData = loadFromLocalStorage(STORAGE_KEY);
+    if (savedData && Array.isArray(savedData)) {
+        payments = savedData;
+    } else {
+        payments = [...DEFAULT_PAYMENTS];
+        saveData();
+    }
+}
+
+// Save data to localStorage
+function saveData() {
+    return saveToLocalStorage(STORAGE_KEY, payments);
+}
 
 // Get all payments
 function getPayments() {
@@ -48,6 +66,7 @@ function addPayment(month, week, amount, status) {
         status
     };
     payments.unshift(newPayment);
+    saveData();
     return newPayment;
 }
 
@@ -59,6 +78,7 @@ function updatePayment(id, month, week, amount, status) {
         payment.week = week;
         payment.amount = amount;
         payment.status = status;
+        saveData();
         return true;
     }
     return false;
@@ -69,6 +89,7 @@ function deletePayment(id) {
     const index = payments.findIndex(p => p.id === id);
     if (index !== -1) {
         payments.splice(index, 1);
+        saveData();
         return true;
     }
     return false;
@@ -79,6 +100,7 @@ function togglePaymentStatus(id) {
     const payment = payments.find(p => p.id === id);
     if (payment) {
         payment.status = payment.status === 'paid' ? 'pending' : 'paid';
+        saveData();
         return payment;
     }
     return null;
@@ -155,6 +177,7 @@ function getEditingId() {
 function importData(data) {
     if (Array.isArray(data)) {
         payments = data;
+        saveData();
         return true;
     }
     return false;

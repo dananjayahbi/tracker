@@ -97,3 +97,60 @@ function removeFromLocalStorage(key) {
         return false;
     }
 }
+
+// Custom Alert Dialog
+function showAlert(message, title = 'Notice') {
+    return new Promise((resolve) => {
+        const dialog = document.getElementById('alert-dialog');
+        const titleEl = document.getElementById('alert-title');
+        const messageEl = document.getElementById('alert-message');
+        const okBtn = document.getElementById('alert-ok');
+        
+        titleEl.textContent = title;
+        messageEl.textContent = message;
+        dialog.classList.add('active');
+        
+        const handleOk = () => {
+            dialog.classList.remove('active');
+            okBtn.removeEventListener('click', handleOk);
+            resolve(true);
+        };
+        
+        okBtn.addEventListener('click', handleOk);
+    });
+}
+
+// Custom Confirm Dialog
+function showConfirm(message, title = 'Confirm') {
+    return new Promise((resolve) => {
+        const dialog = document.getElementById('confirm-dialog');
+        const titleEl = document.getElementById('confirm-title');
+        const messageEl = document.getElementById('confirm-message');
+        const okBtn = document.getElementById('confirm-ok');
+        const cancelBtn = document.getElementById('confirm-cancel');
+        
+        titleEl.textContent = title;
+        messageEl.textContent = message;
+        dialog.classList.add('active');
+        
+        const handleOk = () => {
+            dialog.classList.remove('active');
+            cleanup();
+            resolve(true);
+        };
+        
+        const handleCancel = () => {
+            dialog.classList.remove('active');
+            cleanup();
+            resolve(false);
+        };
+        
+        const cleanup = () => {
+            okBtn.removeEventListener('click', handleOk);
+            cancelBtn.removeEventListener('click', handleCancel);
+        };
+        
+        okBtn.addEventListener('click', handleOk);
+        cancelBtn.addEventListener('click', handleCancel);
+    });
+}

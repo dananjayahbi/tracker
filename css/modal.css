@@ -89,3 +89,59 @@
     justify-content: flex-end;
     margin-top: 2rem;
 }
+
+/* Custom Confirmation Dialog */
+.confirm-dialog {
+    max-width: 450px;
+}
+
+.confirm-message {
+    color: var(--text-main);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+}
+
+.alert-dialog {
+    max-width: 450px;
+}
+
+.alert-message {
+    color: var(--text-main);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-align: center;
+}
+
+/* Custom Select Dropdown Styling */
+select.form-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23707075' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+select.form-input:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+select.form-input:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23e0e0e0' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
+
+select.form-input option {
+    background: var(--bg);
+    color: var(--text-main);
+    padding: 0.5rem;
+}

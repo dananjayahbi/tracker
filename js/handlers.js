@@ -32,11 +32,13 @@ function handleEditPayment(id) {
 
 // Handle delete payment
 function handleDeletePayment(id) {
-    if (confirm('Are you sure you want to delete this entry?')) {
-        deletePayment(id);
-        renderPayments();
-        updateTotal();
-    }
+    showConfirm('Are you sure you want to delete this entry?', 'Delete Entry').then((confirmed) => {
+        if (confirmed) {
+            deletePayment(id);
+            renderPayments();
+            updateTotal();
+        }
+    });
 }
 
 // Handle toggle status
@@ -66,36 +68,62 @@ function handleFilterChange(filter) {
 
 // Handle export data
 function handleExportData() {
-    const dataStr = exportData();
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(dataBlob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `payment-ledger-${new Date().toISOString().split('T')[0]}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+    try {
+        const dataStr = exportData();
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        const filename = `payment-ledger-${new Date().toISOString().split('T')[0]}.json`;
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+        
+        // Show success feedback
+        setTimeout(() => {
+            showAlert(`Data exported successfully as ${filename}`, 'Export Complete');
+        }, 100);
+    } catch (error) {
+        console.error('Export error:', error);
+        showAlert('Error exporting data. Please try again.', 'Export Failed');
+    }
 }
 
 // Handle import data
-function handleImportData() {
+async function handleImportData() {
+    // Warn user about overwriting existing data
+    const confirmed = await showConfirm(
+        'Importing will replace all existing data. Make sure you have exported a backup first. Continue?',
+        'Import Data'
+    );
+    
+    if (!confirmed) {
+        return;
+    }
+    
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'application/json';
-    input.onchange = (e) => {
+    input.onchange = async (e) => {
         const file = e.target.files[0];
+        if (!file) return;
+        
         const reader = new FileReader();
-        reader.onload = (event) => {
+        reader.onload = async (event) => {
             try {
                 const importedData = JSON.parse(event.target.result);
                 if (importData(importedData)) {
+                    // Update UI to reflect imported data
+                    updateMonthDisplay();
                     renderPayments();
                     updateTotal();
-                    alert('Data imported successfully!');
+                    await showAlert(`Data imported successfully! Loaded ${importedData.length} entries.`, 'Import Complete');
                 } else {
-                    alert('Invalid data format.');
+                    await showAlert('Invalid data format. Please ensure the file contains a valid array of payments.', 'Import Failed');
                 }
             } catch (error) {
-                alert('Error importing data. Please check the file format.');
+                console.error('Import error:', error);
+                await showAlert('Error importing data. Please check the file format and try again.', 'Import Error');
             }
         };
         reader.readAsText(file);

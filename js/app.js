@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initializeApp() {
+    // Initialize data from localStorage
+    initializeData();
+    
     // Render initial data
     updateMonthDisplay();
     renderPayments();
