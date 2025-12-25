@@ -37,13 +37,13 @@ function getPaymentById(id) {
 }
 
 // Add new payment
-function addPayment(month, week, client, amount, status) {
+function addPayment(month, week, amount, status) {
     const newId = payments.length > 0 ? Math.max(...payments.map(p => p.id)) + 1 : 1;
     const newPayment = {
         id: newId,
         month,
         week,
-        client,
+        client: 'Entry',
         amount,
         status
     };
@@ -52,12 +52,11 @@ function addPayment(month, week, client, amount, status) {
 }
 
 // Update payment
-function updatePayment(id, month, week, client, amount, status) {
+function updatePayment(id, month, week, amount, status) {
     const payment = payments.find(p => p.id === id);
     if (payment) {
         payment.month = month;
         payment.week = week;
-        payment.client = client;
         payment.amount = amount;
         payment.status = status;
         return true;

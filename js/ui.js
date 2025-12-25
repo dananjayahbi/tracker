@@ -72,7 +72,6 @@ function openModal(payment = null) {
         
         document.getElementById('month').value = payment.month;
         document.getElementById('week').value = payment.week;
-        document.getElementById('client').value = payment.client;
         document.getElementById('amount').value = payment.amount.toFixed(2);
         document.getElementById('status').value = payment.status;
     } else {
@@ -82,7 +81,7 @@ function openModal(payment = null) {
         form.reset();
         
         // Set defaults
-        document.getElementById('month').value = '1';
+        document.getElementById('month').value = getCurrentMonth().toString();
         document.getElementById('week').value = '1';
         document.getElementById('status').value = 'pending';
     }

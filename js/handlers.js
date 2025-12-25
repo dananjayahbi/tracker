@@ -4,7 +4,6 @@ function handleFormSubmit(e) {
     
     const month = parseInt(document.getElementById('month').value);
     const week = parseInt(document.getElementById('week').value);
-    const client = document.getElementById('client').value;
     const amount = parseFloat(document.getElementById('amount').value);
     const status = document.getElementById('status').value;
     
@@ -12,10 +11,10 @@ function handleFormSubmit(e) {
     
     if (editingId) {
         // Update existing payment
-        updatePayment(editingId, month, week, client, amount, status);
+        updatePayment(editingId, month, week, amount, status);
     } else {
         // Add new payment
-        addPayment(month, week, client, amount, status);
+        addPayment(month, week, amount, status);
     }
     
     renderPayments();
