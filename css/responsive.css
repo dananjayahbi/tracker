@@ -1,0 +1,156 @@
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    body {
+        padding: 2rem 1rem;
+    }
+
+    .canvas {
+        max-width: 100%;
+    }
+
+    .glass-layer {
+        padding: 1.5rem;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .total-display {
+        text-align: left;
+    }
+
+    .total-amount {
+        font-size: 2rem;
+    }
+
+    h1 {
+        font-size: 0.65rem;
+    }
+
+    .filter-bar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .month-navigation {
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .month-nav-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .month-name {
+        font-size: 1rem;
+    }
+
+    .filter-btn {
+        flex: 1;
+        min-width: calc(33.333% - 0.5rem);
+        padding: 0.6rem 0.8rem;
+    }
+
+    .payment-row {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+        padding: 1.2rem 0.8rem;
+    }
+
+    .payment-row > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .week-num::before {
+        content: 'Period: ';
+        color: var(--text-dim);
+        font-size: 0.6rem;
+        margin-right: 0.5rem;
+    }
+
+    .client-info {
+        font-size: 1rem;
+    }
+
+    .amount {
+        padding-right: 0;
+        text-align: left;
+        font-size: 1.1rem;
+    }
+
+    .amount::before {
+        content: 'Amount: ';
+        color: var(--text-dim);
+        font-size: 0.7rem;
+        margin-right: 0.5rem;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .action-icons {
+        opacity: 1;
+        justify-content: flex-start;
+    }
+
+    .status-label {
+        opacity: 1;
+        padding-right: 0.5rem;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: stretch;
+    }
+
+    footer > div:first-child {
+        flex-direction: column;
+    }
+
+    .btn-add, .btn {
+        width: 100%;
+        padding: 1rem 1.5rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .total-amount {
+        font-size: 1.5rem;
+    }
+
+    .glass-layer {
+        padding: 1rem;
+    }
+
+    .filter-btn {
+        font-size: 0.6rem;
+        padding: 0.5rem 0.6rem;
+    }
+
+    .payment-row {
+        padding: 1rem 0.6rem;
+    }
+
+    .modal-content {
+        padding: 1rem;
+    }
+}
