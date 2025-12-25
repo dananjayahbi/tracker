@@ -1,13 +1,7 @@
 // Payment data storage
 const STORAGE_KEY = 'payment_ledger_data';
 const TEMPLATES_KEY = 'payment_ledger_templates';
-const DEFAULT_PAYMENTS = [
-    { id: 1, month: 2, week: 3, client: 'Entry', amount: 2400.00, status: 'paid', isDefault: false },
-    { id: 2, month: 2, week: 2, client: 'Entry', amount: 4150.00, status: 'paid', isDefault: false },
-    { id: 3, month: 2, week: 1, client: 'Entry', amount: 1800.00, status: 'pending', isDefault: false },
-    { id: 4, month: 1, week: 4, client: 'Entry', amount: 3200.00, status: 'paid', isDefault: false },
-    { id: 5, month: 1, week: 3, client: 'Entry', amount: 900.00, status: 'pending', isDefault: false }
-];
+const DEFAULT_PAYMENTS = [];
 
 // Default entry templates (week, amount)
 const DEFAULT_TEMPLATES = [

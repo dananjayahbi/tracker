@@ -7,7 +7,7 @@ function renderPayments() {
         <div class="payment-row row-${index + 1} ${payment.isDefault ? 'is-default' : ''}" data-id="${payment.id}">
             <div class="week-num">M${payment.month}W${payment.week}</div>
             <div class="client-info">${payment.client}</div>
-            <div class="amount">$${payment.amount.toFixed(2)}</div>
+            <div class="amount">Rs. ${payment.amount.toFixed(2)}</div>
             <div class="action-icons">
                 <button class="icon-btn" onclick="handleEditPayment(${payment.id})" title="Edit">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -35,17 +35,17 @@ function renderPayments() {
 function updateBalances() {
     // Current month balance
     const currentTotal = calculateTotal();
-    document.getElementById('current-balance').textContent = `$${currentTotal.toFixed(2)}`;
+    document.getElementById('current-balance').textContent = `Rs. ${currentTotal.toFixed(2)}`;
     
     // All-time balance
     const alltimeTotal = calculateAllTimeTotal();
-    document.getElementById('alltime-balance').textContent = `$${alltimeTotal.toFixed(2)}`;
+    document.getElementById('alltime-balance').textContent = `Rs. ${alltimeTotal.toFixed(2)}`;
     
     // Range balance (if range is set)
     const range = getRange();
     if (range.from && range.to) {
         const rangeTotal = calculateRangeTotal(range.from, range.to);
-        document.getElementById('range-balance').textContent = `$${rangeTotal.toFixed(2)}`;
+        document.getElementById('range-balance').textContent = `Rs. ${rangeTotal.toFixed(2)}`;
         document.getElementById('range-balance-card').style.display = 'block';
     } else {
         document.getElementById('range-balance-card').style.display = 'none';
@@ -141,7 +141,7 @@ function renderTemplates() {
         <div class="template-item">
             <div class="template-info">
                 <span class="template-week">Week ${template.week}</span>
-                <span class="template-amount">$${template.amount.toFixed(2)}</span>
+                <span class="template-amount">Rs. ${template.amount.toFixed(2)}</span>
                 <span class="template-description">${template.description || ''}</span>
             </div>
             <div class="template-actions">

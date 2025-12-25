@@ -2,7 +2,7 @@
 
 // Format currency
 function formatCurrency(amount) {
-    return `$${amount.toFixed(2)}`;
+    return `Rs. ${amount.toFixed(2)}`;
 }
 
 // Format period (Month + Week)
