@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoloFlow // Payment Ledger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="grain"></div>
+    
+    <main class="canvas">
+        <header>
+            <div>
+                <h1>Current Cycle</h1>
+                <p style="color: var(--text-dim); font-size: 0.8rem; margin-top: 0.5rem;">Q3 Fiscal Stream</p>
+            </div>
+            <div class="total-display">
+                <span class="total-label">Collected Balance</span>
+                <span class="total-amount" id="total-amount">$10,550.00</span>
+            </div>
+        </header>
+
+        <section class="glass-layer">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Entries</button>
+                <button class="filter-btn" data-filter="paid">Settled</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+            </div>
+
+            <!-- Payment Grid -->
+            <div class="payment-grid" id="payment-grid">
+                <!-- Dynamically rendered by script.js -->
+            </div>
+
+            <footer>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn-add" id="btn-add">Log Entry</button>
+                    <button class="btn" onclick="exportData()">Export</button>
+                    <button class="btn" onclick="importData()">Import</button>
+                </div>
+                <div style="font-family: 'JetBrains Mono'; font-size: 0.6rem; color: var(--text-dim);" id="last-sync">
+                    LAST SYNC: 14:02 GMT
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Modal for Add/Edit Entry -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">New Entry</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            
+            <form id="payment-form">
+                <div class="form-group">
+                    <label class="form-label" for="week">Week Number</label>
+                    <input type="text" id="week" class="form-input" placeholder="W35" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="client">Client Name</label>
+                    <input type="text" id="client" class="form-input" placeholder="Company Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="amount">Amount</label>
+                    <input type="number" id="amount" class="form-input" placeholder="0.00" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="status">Status</label>
+                    <select id="status" class="form-input">
+                        <option value="pending">Pending</option>
+                        <option value="paid">Paid</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn" id="submit-btn">Add Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
